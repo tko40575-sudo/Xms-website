@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <video autoplay loop muted playsinline class="background-clip">
+        <source src="videos/Xmas.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="overlay"></div>
+
+    <div class="content">
+        <h1 class="animate-text">
+            
+            🎄 Merry Christmas! 🎄
+        </h1>
+        <p class="sub-text">
+            Wishing you a cozy winter day filled with warm coffee, good vibes, and lots of smiles. ✨❄️
+        </p>
+
+        <button id="musicBtn">🎵 Play Music</button>
+
+        <div id="card"><p>Made By Tinoko®</p></div>
+    </div>
+</div>
+
+<audio id="bg-music" loop>
+    <source src="videos/music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const musicBtn = document.getElementById('musicBtn');
+    const music = document.getElementById('bg-music');
+
+    musicBtn.addEventListener('click', () => {
+        if (music.paused) {
+            music.play();
+            musicBtn.textContent = "⏸ Stop Music";
+            musicBtn.classList.add('playing');
+        } else {
+            music.pause();
+            musicBtn.textContent = "🎵 Play Music";
+            musicBtn.classList.remove('playing');
+        }
+    });
+</script>
+</body>
+</html>
